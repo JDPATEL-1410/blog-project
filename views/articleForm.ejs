@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<div class="form-card">
+    <h1 style="margin-bottom: 2rem; text-align: center;"><%= title %></h1>
+    
+    <form action="<%= article._id ? '/edit-article/' + article._id : '/create-article' %>" method="POST">
+        <div class="form-group">
+            <label for="title">Article Title</label>
+            <input type="text" id="title" name="title" value="<%= article.title || '' %>" placeholder="Enter a catchy title..." required>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Write Story</label>
+            <textarea id="content" name="content" rows="10" placeholder="Tell your story..." required><%= article.content || '' %></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            <%= article._id ? 'Update Article' : 'Publish Article' %>
+        </button>
+        
+        <a href="javascript:history.back()" style="display: block; text-align: center; margin-top: 1.5rem; color: var(--text-light); text-decoration: none;">Cancel</a>
+    </form>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<header style="margin-bottom: 3rem; text-align: center;">
+    <h1 style="font-size: 3rem; font-weight: 800; background: linear-gradient(to right, #6366f1, #f43f5e); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Explore Stories.</h1>
+    <p style="color: #64748b; font-size: 1.1rem;">Discover amazing articles from our community.</p>
+</header>
+
+<div class="article-grid">
+    <% if (articles.length > 0) { %>
+        <% articles.forEach(article => { %>
+            <div class="article-card">
+                <div class="meta">
+                    <span><%= article.author.username %></span>
+                    <span><%= article.createdAt.toDateString() %></span>
+                </div>
+                <h2><%= article.title %></h2>
+                <p class="content-preview"><%= article.content %></p>
+                <a href="/article/<%= article._id %>" class="btn-read">Read Story &rarr;</a>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p style="grid-column: 1/-1; text-align: center; padding: 4rem; color: #64748b;">No articles found yet. Be the first to share something!</p>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

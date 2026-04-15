@@ -1,0 +1,54 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<article class="article-detail">
+    <div class="meta" style="margin-bottom: 2rem;">
+        <span style="font-weight: 700; color: var(--primary);">Published by <%= article.author.username %></span>
+        <span><%= article.createdAt.toDateString() %></span>
+    </div>
+
+    <h1><%= article.title %></h1>
+
+    <div class="article-body">
+        <%= article.content %>
+    </div>
+
+    <% if (user && (user._id.toString() === article.author._id.toString() || user.role === 'admin')) { %>
+        <div style="margin: 2rem 0; padding: 1.5rem; background: #f8fafc; border-radius: 12px; display: flex; gap: 1rem;">
+            <a href="/edit-article/<%= article._id %>" class="btn-read" style="color: var(--primary);">Edit Article</a>
+            <a href="/delete-article/<%= article._id %>" class="btn-read" style="color: var(--accent);" onclick="return confirm('Are you sure?')">Delete Article</a>
+        </div>
+    <% } %>
+
+    <section class="comments-section">
+        <h3 style="margin-bottom: 2rem;">Thoughts (<%= article.comments.length %>)</h3>
+
+        <% if (user) { %>
+            <form action="/article/<%= article._id %>/comment" method="POST" style="margin-bottom: 3rem;">
+                <div class="form-group">
+                    <textarea name="content" rows="3" placeholder="Join the conversation..." style="background: white;" required></textarea>
+                </div>
+                <button type="submit" class="auth-btn" style="border: none; cursor: pointer;">Post Comment</button>
+            </form>
+        <% } else { %>
+            <p style="margin-bottom: 2rem; color: var(--text-light);"><a href="/login" style="color: var(--primary); text-decoration: none; font-weight: 600;">Log in</a> to leave a comment.</p>
+        <% } %>
+
+        <div class="comments-list">
+            <% if (article.comments.length > 0) { %>
+                <% article.comments.reverse().forEach(comment => { %>
+                    <div class="comment">
+                        <div class="comment-meta">
+                            <%= comment.author.username %> &bull; <%= comment.createdAt.toLocaleDateString() %>
+                        </div>
+                        <p style="font-size: 0.95rem;"><%= comment.content %></p>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p style="color: var(--text-light);">No comments yet.</p>
+            <% } %>
+        </div>
+    </section>
+</article>
+
+<%- include('partials/footer') %>

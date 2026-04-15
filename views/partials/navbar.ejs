@@ -1,0 +1,23 @@
+<nav>
+    <a href="/" class="logo">BLOGGER.</a>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <% if (user) { %>
+            <li><a href="/my-articles">My Articles</a></li>
+            <li><a href="/create-article">Create Article</a></li>
+            <li><a href="/logout">Logout</a></li>
+            <li class="user-display">Hi, <%= user.username %></li>
+        <% } else { %>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register" class="auth-btn">Join Now</a></li>
+        <% } %>
+    </ul>
+</nav>
+
+<div class="container">
+    <% if (error && error.length > 0) { %>
+        <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <% if (success && success.length > 0) { %>
+        <div class="alert alert-success"><%= success %></div>
+    <% } %>

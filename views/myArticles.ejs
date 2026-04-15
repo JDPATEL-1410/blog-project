@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<header style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1 style="font-size: 2.5rem; font-weight: 800;">My Stories.</h1>
+        <p style="color: #64748b;">Manage and edit your published articles.</p>
+    </div>
+    <a href="/create-article" class="auth-btn" style="text-decoration: none;">New Article</a>
+</header>
+
+<div class="article-grid">
+    <% if (articles.length > 0) { %>
+        <% articles.forEach(article => { %>
+            <div class="article-card">
+                <div class="meta">
+                    <span><%= article.createdAt.toDateString() %></span>
+                </div>
+                <h2><%= article.title %></h2>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="/edit-article/<%= article._id %>" style="color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.9rem;">Edit</a>
+                    <a href="/delete-article/<%= article._id %>" style="color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.9rem;" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+                <a href="/article/<%= article._id %>" class="btn-read" style="margin-top: 1rem;">View Full &rarr;</a>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p style="grid-column: 1/-1; text-align: center; padding: 4rem; color: #64748b;">You haven't written any articles yet.</p>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
